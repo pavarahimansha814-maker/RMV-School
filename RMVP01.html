@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rambukpitiya Maha Vidyalaya Nawalapitiya Website</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Reset & base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f8faff;
+      color: #1e2b3c;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Logo */
+    header {
+      background: linear-gradient(135deg, #bec02d, #461926);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 6px 12px oklab(23.686% 0.03505 0.0129 / 0.1);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    
+
+    .logo-text p {
+      font-size: 1rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    /* Navigation */
+    nav {
+      background: white;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 16px 24px;
+      text-decoration: none;
+      color: #35161a;
+      font-weight: 600;
+      transition: 0.2s;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-links li a:hover {
+      background: #eef4ff;
+      border-bottom-color: #ffb347;
+    }
+
+    /* Hero image / Picture */
+    .hero {
+      width: 100%;
+      height: 340px;
+      background: url('https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QHLKTBYJT47pOK1K-N-HeuijzOyrpaTyBV5qmyAedhZ4k0lrBpzaTIzS8h-zb-kGrAkX3d4sMuqFm_eVgcP2jEFux5aq1-f5MzaTu7ylnXhz1uRPrMGgEO9aDGFu9sm405B8sZ4g=s1360-w1360-h1020-rw') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .hero-overlay {
+      background: rgba(0, 20, 40, 0.6);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-text {
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-text h2 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-text p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Cards section (Vision/Mission) */
+    .vm-section {
+      display: -moz-marker;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin: 50px 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease;
+      border-top: 6px solid #ffb347;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card i {
+      font-size: 2.4rem;
+      color: #1c4e7a;
+      margin-bottom: 16px;
+      background: #eef4ff;
+      padding: 15px;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card h3 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      color: #0b2d4e;
+      font-weight: 700;
+    }
+
+    .card p {
+        font-size: 1.15rem;
+        color: #2c3e50;
+    }
+
+    .vision {
+      border-top-color: #64523c;
+    }
+
+    .mission {
+      border-top-color: #ffb347;
+    }
+   .principal-box {
+  background: linear-gradient(105deg, #c9c75c 0%, #412125 100%);
+  color: white;
+  border-radius: 32px;
+  padding: 40px 30px;
+  margin: 3rem 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.2);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.principal-box:hover {
+  transform: translateY(-8px); /* උඩට ඉස්සෙනවා */
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.35); /* shadow එක තව ටිකක් තද වෙනවා */
+}
+
+/* ඇතුළේ තියෙන principal-img icon එකත් ලස්සනට animate වෙන්න */
+.principal-img {
+  transition: transform 0.35s ease;
+}
+
+.principal-box:hover .principal-img {
+  transform: scale(1.08);
+}
+    .principal-img {
+      background: url('') center/cover no-repeat;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      color: #122b44;
+      flex-shrink: 0;
+      border: 4px solid white;
+    }
+
+    .principal-text {
+      flex: 1;
+    }
+
+    .principal-text h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      color: #f8d37b;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .principal-text p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      font-style: italic;
+      margin-bottom: 0.8rem;
+      max-width: 700px;
+    }
+
+    .principal-text .name {
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f8d37b;
+      font-style: normal;
+    }
+
+    .principal-box {
+        padding: 1.8rem;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .principal-text h3 {
+        justify-content: center;
+      }
+
+    /* School Info (District, Zone, Section) */
+    .info-section {
+      background: white;
+      border-radius: 28px;
+      padding: 40px 30px;
+      margin: 50px 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+    }
+
+    .info-section h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: #0b2d4e;
+    }
+
+    .info-section .info-sub {
+      text-align: center;
+      color: #4a627a;
+      font-size: 1.15rem;
+      margin-bottom: 36px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      justify-items: center;
+    }
+
+    .info-card {
+      background: linear-gradient(145deg, #f0f6ff, #e3edff);
+      color: #1c4e7a;
+      font-weight: 700;
+      font-size: 1.3rem;
+      width: 100%;
+      padding: 28px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+      border: 2px solid #cddfff;
+      transition: 0.2s;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .info-card i {
+      font-size: 2.2rem;
+      color: #ffb347;
+      margin-bottom: 6px;
+    }
+
+    .info-card span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #3a5670;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info-card .info-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0b2d4e;
+    }
+
+    .info-card:hover {
+      background: #ffb347;
+      border-color: #ffb347;
+      transform: translateY(-6px);
+    }
+
+    .info-card:hover i,
+    .info-card:hover .info-value {
+      color: #0b2d4e;
+    }
+
+    .info-card:hover span {
+      color: #2c3e50;
+    }
+
+    /* Google Map section */
+    .map-section {
+      margin: 60px 0 50px;
+    }
+
+    .map-section h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      color: #0b2d4e;
+    }
+
+    .map-section p {
+      text-align: center;
+      color: #4a627a;
+      margin-bottom: 25px;
+    }
+
+    .map-container {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+      border: 4px solid white;
+      height: 400px;
+      background: #e9f0fa;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      background: #57371d;
+      color: #d3e2f5;
+      padding: 30px 0;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    footer .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    footer i {
+      margin: 0 4px;
+      color: #ffb347;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .vm-section {
+        grid-template-columns: 1fr;
+      }
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-text h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .logo {
+        flex-direction: column;
+      }
+      .logo-text h1 {
+        font-size: 1.7rem;
+      }
+      .hero {
+        height: 260px;
+      }
+      .hero-text h2 {
+        font-size: 1.6rem;
+      }
+      .hero-text p {
+        font-size: 1rem;
+      }
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card h3 {
+        font-size: 1.6rem;
+      }
+      .info-section h2,
+      .map-section h2 {
+        font-size: 1.8rem;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .info-card {
+        padding: 22px 12px;
+      }
+    }
+  
+  .social-links a {
+  color: #ffffff; /* සුදු පාට */
+  text-decoration: none; /* යටින් එන ඉර අයින් කිරීමට */
+ 
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Header with Logo and School Name -->
+  <header>
+    <center>
+    <img src="C:\Users\FixHome\Desktop\RMV\rmv.jpeg" alt="Rambukpitiya Maha Vidyalaya Logo" class="logo-img" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">
+    </center>
+    
+          <center>
+        
+         <h1>Rambukpitiya Maha Vidyalaya Nawalapitiya</h1>
+          <p>Learn · Lead · Inspire</p>
+          
+    </center>
+  </header>
+
+  <!-- Sticky Navigation -->
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#vision">Vision & Mission</a></li>
+      <li><a href="#principal">Principal</a></li>
+      <li><a href="#info">School Info</a></li>
+      <li><a href="#map">Location</a></li>
+      
+    </ul>
+  </nav>
+
+  <!-- Hero / Picture section (school image) -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <div class="hero-text">
+        <h2>Welcome to Rambukpitiya Maha Vidyalaya</h2>
+        <p>Empowering students from Grade 1 to 13 to achieve excellence and become global citizens.</p>
+      </div>
+    </div>
+  </section>
+  
+
+  <div class="container">
+    <!-- Vision and Mission cards -->
+    <section id="vision" class="vm-section">
+      <div class="card vision">
+        <i class="fas fa-eye"></i>
+        <h3>පාසලේ දැක්ම</h3>
+        <p>සමබර පෞරුෂයකින් හෙබි දරු පරපුරක්</p>
+      </div>
+      <div class="card mission">
+        <i class="fas fa-bullseye"></i>
+        <h3>පාසලේ මෙහෙවර</h3>
+        <p>මානව දයාවෙන් පිරිපුන්, ගුණ නැණ සහිත, විනයගරුක හා නිර්මාණශීලී දරු පරපුරක් සමාජයට දායාද කිරීම.</p>
+      </div>
+       <!-- Principal's message -->
+        
+    <div class="principal-box">
+       <section id="principal">
+      <div class="principal-img">
+        <i class="fas fa-user-tie"></i>
+      </div>
+      <div class="principal-text">
+        <h3><i class="fas fa-quote-left"></i> Principal's Message</h3>
+        <p>“At Rambukpitiya Maha Vidyalaya, we believe education is the most powerful weapon to change the world. Our dedicated staff and supportive community ensure every child thrives academically, socially and morally.”</p>
+        <span class="name">— Mrs.S.M.M.M.D.Premachandra, Principal</span>
+      </div>
+    </div>
+    
+    </section>
+
+    <!-- School Info: District, Zone, Section -->
+    <section id="info" class="info-section">
+      <h2>School Information</h2>
+      <p class="info-sub">Key details about our school's location and administration</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>District</span>
+          <div class="info-value">Kandy</div>
+        </div>
+        <div class="info-card">
+          <i class="fas fa-layer-group"></i>
+          <span>Zone</span>
+          <div class="info-value">Gampola</div>
+        </div>
+        <div class="info-card">
+          <i class="fas fa-school"></i>
+          <span>Section</span>
+          <div class="info-value">Pasbage</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Map Section -->
+    <section id="map" class="map-section">
+      <h2>Find Us on Map</h2>
+      <p>Visit our campus – we are located in the heart of the city.</p>
+      <div class="map-container">
+        <!-- Google Map embedded - generic location (Empire State Building) for demo.
+             Replace with your school's actual address & map embed code. -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7507.03279654083!2d80.50330638867413!3d7.038222842063174!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae375acd88bbc25%3A0x7988f75b378aa0da!2sRambukpitiya%20Maha%20Vidyalaya!5e1!3m2!1sen!2slk!4v1790868773490!5m2!1sen!2slk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <p style="margin-top: 16px; font-style: italic; color: #3a5670;">
+        <i class="fas fa-map-pin" style="color: #ffb347;"></i> 
+        123 Education Lane, Knowledge City, KC 10001
+      </p>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+<div class="social-links">
+  <a href="https://www.facebook.com/rambukpitiya/" aria-label="Facebook">
+    <p><i class="fab fa-facebook"></i> Rambukpitiya Maha Vidyalaya</p>
+  </a>
+</div>
+        </div>
+    <div class="container footer-content">
+      <p><i class="fas fa-school"></i> Rambukpitiya Maha Vidyalaya — since 1995</p>
+      <p><i class="fas fa-phone-alt"></i> 0543 540 165 &nbsp;|&nbsp; <i class="fas fa-envelope"></i> info@rambukpitiya.edu</p>
+      <p>&copy; 2025 Rambukpitiya Maha Vidyalaya. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
